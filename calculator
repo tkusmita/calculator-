@@ -1,0 +1,85 @@
+'use client';
+import Link from 'next/link'
+import React, { useState } from 'react'
+function Caclulator() {
+     
+    
+    const [result, setResult] = useState('')
+    const buttons = [
+        ['AC', '(', ')', '/'],
+        ['7', '8', '9', '*'],
+        ['4', '5', '6', '-'],
+        ['1', '2', '3', '+'],
+        ['sqrt', '0', '.', '=']
+    ]
+
+    const handleCalculation = (value: string) => {
+        const operators = ['+', '-', '*', '/', 'sqrt']
+
+        if (value === 'AC') {
+            setResult('')
+        } else if (value === '=') {
+            try {
+                const output = eval(result)
+                setResult(output.toString())
+            } catch {
+                setResult('Error')
+            }
+        } else if (value === 'sqrt') {
+            try {
+                const output = Math.sqrt(eval(result))
+                setResult(output.toString())
+            } catch {
+                setResult('Error')
+            }
+        } else {
+            const lastChar = result.slice(-1)
+
+
+            if (operators.includes(value) && operators.includes(lastChar)) {
+                return
+            }
+
+            setResult(prev => prev + value)
+        }
+    }
+    return (
+        <div className="container p-2  inset-9 items-center my-32 justify-self-center bg-gray-200 justify-center w-100 ">
+     
+            <div className='border border-black  inset-9  w-90  h-15 p-2 items-center '>{result || '0'}</div><br></br>
+            {buttons.map((item, id) => (
+
+                <div key={id} className='flex justify-between inset-9 h-20 w-85 rounded-sm bg-white-400 mb-2 '>
+                    {item.map((val, idx) => {
+                        return (
+                            <button
+                                key={idx}
+                                onClick={() => handleCalculation(val)}
+                                className={`text-white p-5 w-16 h-16 rounded-full 
+   ${['+', '-', '*', '/', '=', 'sqrt'].includes(val) ?
+                                        'bg-orange-500' :
+                                        val === 'AC' ? 'bg-gray-600 ' :
+                                            val === '(' ? 'bg-gray-600 ' :
+                                                val === ')' ? 'bg-gray-600 ' :
+                                                    val === '.' ? 'bg-gray-600 ' :
+                                                        'bg-black '}`}>
+                                {val}
+
+                            </button>
+
+                        )
+                    })}
+                </div>
+            )
+            )}
+        </div>
+
+
+    )
+}
+
+export default Caclulator 
+
+function useSelector(arg0: (state: any) => any): { value: any } {
+    throw new Error('Function not implemented.')
+}
